@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आरती संग्रह | Sandeep Vaishnav</title>
+<meta name="description" content="भगवान की आरतियाँ, एक के बाद एक अपने आप चलती हैं। Made by Sandeep Vaishnav.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#3b0a0a; --bg2:#6b1414; --gold:#ffcc4d; --saffron:#ff8c1a;
+    --card:rgba(255,255,255,.07); --line:rgba(255,204,77,.25); --text:#fff6e5; --muted:#f3d9b1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Poppins',sans-serif;color:var(--text);min-height:100vh;
+    background:radial-gradient(circle at 50% -10%,#a8321a 0%,var(--bg2) 35%,var(--bg1) 100%) fixed;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px}
+  header{text-align:center;padding:10px 0 22px}
+  .diya{font-size:46px;display:inline-block;animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 10px #ffb300)}50%{transform:scale(1.07) rotate(2deg);filter:drop-shadow(0 0 22px #ff7b00)}}
+  h1{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(30px,6vw,48px);color:var(--gold);
+     text-shadow:0 2px 12px rgba(255,140,26,.6);letter-spacing:1px}
+  .sub{color:var(--muted);margin-top:4px;font-size:15px}
+  .credit{display:inline-block;margin-top:14px;padding:7px 18px;border:1px solid var(--line);border-radius:30px;
+          background:rgba(0,0,0,.25);font-size:14px}
+  .credit b{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(6px)}
+  .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .player iframe,#yt{position:absolute;inset:0;width:100%;height:100%}
+  .start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+         background:radial-gradient(circle,#7a1b10,#2a0606);z-index:2;cursor:pointer;text-align:center;padding:16px}
+  .start .om{font-family:'Tiro Devanagari Hindi',serif;font-size:72px;color:var(--gold);animation:glow 2.5s infinite}
+  @keyframes glow{0%,100%{text-shadow:0 0 10px #ff9d00}50%{text-shadow:0 0 35px #ffcc4d}}
+  .btn-big{background:linear-gradient(135deg,var(--saffron),#e0480f);border:none;color:#fff;font-size:18px;font-weight:600;
+           padding:12px 28px;border-radius:40px;cursor:pointer;box-shadow:0 6px 20px rgba(255,120,0,.45);font-family:inherit}
+  .now{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .now h2{font-family:'Tiro Devanagari Hindi',serif;font-size:24px;color:var(--gold)}
+  .now small{color:var(--muted)}
+  .ctrls{display:flex;gap:8px}
+  .ctrls button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);
+                color:var(--gold);font-size:18px;cursor:pointer;transition:.2s}
+  .ctrls button:hover{background:var(--saffron);color:#fff}
+  .auto{margin-top:10px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .auto input{accent-color:var(--saffron);width:16px;height:16px}
+  .list h3,.lyrics h3{font-size:16px;color:var(--gold);margin-bottom:10px;font-weight:600}
+  .item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;cursor:pointer;transition:.2s;border:1px solid transparent}
+  .item:hover{background:rgba(255,255,255,.06)}
+  .item.active{background:linear-gradient(90deg,rgba(255,140,26,.35),rgba(255,140,26,.05));border-color:var(--line)}
+  .item .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(0,0,0,.3);flex:none}
+  .item .nm{font-family:'Tiro Devanagari Hindi',serif;font-size:18px;line-height:1.2}
+  .item .dv{font-size:12px;color:var(--muted)}
+  .item .eq{margin-left:auto;display:none;gap:2px;align-items:flex-end;height:16px}
+  .item.active.playing .eq{display:flex}
+  .eq i{width:3px;background:var(--gold);animation:eq .8s infinite ease-in-out}
+  .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:4px}50%{height:16px}}
+  .lyrics{margin-top:20px}
+  .lyrics pre{font-family:'Tiro Devanagari Hindi',serif;white-space:pre-wrap;font-size:19px;line-height:1.9;color:var(--text);
+              max-height:420px;overflow:auto;padding-right:6px}
+  footer{text-align:center;margin-top:30px;color:var(--muted);font-size:13px;line-height:1.8}
+  footer b{color:var(--gold)}
+  .petal{position:fixed;top:-30px;font-size:20px;pointer-events:none;z-index:0;animation:fall linear forwards;opacity:.85}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="diya">🪔</div>
+    <h1>॥ आरती संग्रह ॥</h1>
+    <p class="sub">एक बार चलाइए, सारी आरतियाँ अपने आप एक के बाद एक चलेंगी</p>
+    <div class="credit">🙏 बनाई गई: <b>Sandeep Vaishnav</b> द्वारा</div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="player">
+          <div id="yt"></div>
+          <div class="start" id="start">
+            <div class="om">ॐ</div>
+            <button class="btn-big" id="startBtn">▶ आरती शुरू करें</button>
+            <small style="color:var(--muted)">सभी आरतियाँ लगातार चलेंगी</small>
+          </div>
+        </div>
+        <div class="now">
+          <div>
+            <small>अभी चल रही है</small>
+            <h2 id="nowTitle">ॐ जय जगदीश हरे</h2>
+          </div>
+          <div class="ctrls">
+            <button id="prev" title="पिछली">⏮</button>
+            <button id="play" title="चलाएँ / रोकें">⏯</button>
+            <button id="next" title="अगली">⏭</button>
+          </div>
+        </div>
+        <label class="auto"><input type="checkbox" id="loop" checked> आख़िरी आरती के बाद फिर से शुरू से चलाएँ</label>
+      </div>
+      <div class="card lyrics">
+        <h3>📜 आरती के शब्द</h3>
+        <pre id="lyrics"></pre>
+      </div>
+    </div>
+
+    <div class="card list">
+      <h3>🔔 आरतियों की सूची</h3>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <footer>
+    🪔 जय श्री राम 🪔<br>
+    Website बनाई: <b>Sandeep Vaishnav</b> · © <span id="yr"></span><br>
+    आरतियाँ YouTube (T-Series Bhakti Sagar) से चलती हैं
+  </footer>
+</div>
+
+<script>
+const AARTIS = [
+  {nm:"ॐ जय जगदीश हरे", dv:"भगवान विष्णु", ic:"🐚", ids:["NE3SWh9_vR4"],
+   ly:`ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।
+भक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥
+ॐ जय जगदीश हरे...
+
+जो ध्यावे फल पावे, दुःख बिनसे मन का।
+सुख सम्पति घर आवे, कष्ट मिटे तन का॥
+ॐ जय जगदीश हरे...
+
+मात पिता तुम मेरे, शरण गहूँ किसकी।
+तुम बिन और न दूजा, आस करूँ जिसकी॥
+ॐ जय जगदीश हरे...
+
+तुम पूरण परमात्मा, तुम अन्तर्यामी।
+पारब्रह्म परमेश्वर, तुम सबके स्वामी॥
+ॐ जय जगदीश हरे...
+
+तुम करुणा के सागर, तुम पालनकर्ता।
+मैं मूरख खल कामी, कृपा करो भर्ता॥
+ॐ जय जगदीश हरे...
+
+तुम हो एक अगोचर, सबके प्राणपति।
+किस विधि मिलूँ दयामय, तुमको मैं कुमति॥
+ॐ जय जगदीश हरे...
+
+दीनबन्धु दुखहर्ता, तुम ठाकुर मेरे।
+अपने हाथ उठाओ, द्वार पड़ा तेरे॥
+ॐ जय जगदीश हरे...
+
+विषय विकार मिटाओ, पाप हरो देवा।
+श्रद्धा भक्ति बढ़ाओ, सन्तन की सेवा॥
+ॐ जय जगदीश हरे...`},
+  {nm:"जय गणेश देवा", dv:"श्री गणेश जी", ic:"🐘", ids:["Yuex2EnsGiY","mI83z5Se86s"],
+   ly:`जय गणेश, जय गणेश, जय गणेश देवा।
+माता जाकी पार्वती, पिता महादेवा॥
+
+एक दन्त दयावन्त, चार भुजा धारी।
+माथे सिन्दूर सोहे, मूसे की सवारी॥
+जय गणेश जय गणेश...
+
+पान चढ़े फूल चढ़े, और चढ़े मेवा।
+लड्डुअन का भोग लगे, सन्त करें सेवा॥
+जय गणेश जय गणेश...
+
+अन्धन को आँख देत, कोढ़िन को काया।
+बाँझन को पुत्र देत, निर्धन को माया॥
+जय गणेश जय गणेश...
+
+'सूर' श्याम शरण आए, सफल कीजे सेवा।
+माता जाकी पार्वती, पिता महादेवा॥
+जय गणेश जय गणेश...`},
+  {nm:"आरती कीजै हनुमान लला की", dv:"श्री हनुमान जी", ic:"🚩", ids:["r7GJ8GoGSD8","gmXzGgyZoII"],
+   ly:`आरती कीजै हनुमान लला की।
+दुष्ट दलन रघुनाथ कला की॥
+
+जाके बल से गिरिवर काँपे।
+रोग दोष जाके निकट न झाँके॥
+
+अंजनि पुत्र महा बलदाई।
+सन्तन के प्रभु सदा सहाई॥
+
+दे बीरा रघुनाथ पठाए।
+लंका जारि सिया सुधि लाए॥
+
+लंका सो कोट समुद्र सी खाई।
+जात पवनसुत बार न लाई॥
+
+लंका जारि असुर संहारे।
+सियारामजी के काज सँवारे॥
+
+लक्ष्मण मूर्छित पड़े सकारे।
+आनि संजीवन प्राण उबारे॥
+
+पैठि पाताल तोरि जम-कारे।
+अहिरावण की भुजा उखारे॥
+
+बाएँ भुजा असुरदल मारे।
+दाहिने भुजा सन्तजन तारे॥
+
+सुर नर मुनि आरती उतारें।
+जय जय जय हनुमान उचारें॥
+
+कंचन थार कपूर लौ छाई।
+आरती करत अंजना माई॥
+
+जो हनुमानजी की आरती गावे।
+बसि बैकुण्ठ परम पद पावे॥`},
+  {nm:"ॐ जय शिव ओंकारा", dv:"भगवान शिव", ic:"🔱", ids:["AHQrgIz0WGg","ymZMV0KqOtE"],
+   ly:`ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।
+ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥
+ॐ जय शिव ओंकारा...
+
+एकानन चतुरानन, पंचानन राजे।
+हंसासन गरूड़ासन, वृषवाहन साजे॥
+ॐ जय शिव ओंकारा...
+
+दो भुज चार चतुर्भुज, दसभुज अति सोहे।
+तीनों रूप निरखते, त्रिभुवन जन मोहे॥
+ॐ जय शिव ओंकारा...
+
+अक्षमाला वनमाला, मुण्डमाला धारी।
+चन्दन मृगमद सोहे, भाले शशिधारी॥
+ॐ जय शिव ओंकारा...
+
+श्वेताम्बर पीताम्बर, बाघम्बर अंगे।
+सनकादिक गरुणादिक, भूतादिक संगे॥
+ॐ जय शिव ओंकारा...
+
+कर के मध्य कमण्डलु, चक्र त्रिशूलधारी।
+सुखकारी दुखहारी, जगपालन कारी॥
+ॐ जय शिव ओंकारा...
+
+ब्रह्मा विष्णु सदाशिव, जानत अविवेका।
+प्रणवाक्षर में शोभित, ये तीनों एका॥
+ॐ जय शिव ओंकारा...
+
+त्रिगुणस्वामी जी की आरती, जो कोई नर गावे।
+कहत शिवानन्द स्वामी, मनवांछित फल पावे॥
+ॐ जय शिव ओंकारा...`},
+  {nm:"जय अम्बे गौरी", dv:"माँ दुर्गा", ic:"🦁", ids:["RY1jmTTjvhI","vwSdtSABGmg"],
+   ly:`जय अम्बे गौरी, मैया जय श्यामा गौरी।
+तुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी॥
+जय अम्बे गौरी...
+
+माँग सिन्दूर विराजत, टीको मृगमद को।
+उज्ज्वल से दोउ नैना, चन्द्रवदन नीको॥
+जय अम्बे गौरी...
+
+कनक समान कलेवर, रक्ताम्बर राजै।
+रक्तपुष्प गल माला, कण्ठन पर साजै॥
+जय अम्बे गौरी...
+
+केहरि वाहन राजत, खड्ग खप्पर धारी।
+सुर-नर-मुनिजन सेवत, तिनके दुखहारी॥
+जय अम्बे गौरी...
+
+कानन कुण्डल शोभित, नासाग्रे मोती।
+कोटिक चन्द्र दिवाकर, सम राजत ज्योती॥
+जय अम्बे गौरी...
+
+शुम्भ-निशुम्भ बिदारे, महिषासुर घाती।
+धूम्र विलोचन नैना, निशदिन मदमाती॥
+जय अम्बे गौरी...
+
+चण्ड-मुण्ड संहारे, शोणित बीज हरे।
+मधु-कैटभ दोउ मारे, सुर भयहीन करे॥
+जय अम्बे गौरी...
+
+ब्रह्माणी रुद्राणी, तुम कमला रानी।
+आगम-निगम-बखानी, तुम शिव पटरानी॥
+जय अम्बे गौरी...
+
+भुजा चार अति शोभित, वर-मुद्रा धारी।
+मनवांछित फल पावत, सेवत नर-नारी॥
+जय अम्बे गौरी...
+
+श्री अम्बेजी की आरती, जो कोई नर गावै।
+कहत शिवानन्द स्वामी, सुख-सम्पत्ति पावै॥
+जय अम्बे गौरी...`},
+  {nm:"ॐ जय लक्ष्मी माता", dv:"माँ लक्ष्मी", ic:"🪷", ids:["u8b7TnmZ8J4","SyqgAt-T0iQ"],
+   ly:`ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता।
+तुमको निशदिन सेवत, हरि विष्णु विधाता॥
+ॐ जय लक्ष्मी माता...
+
+उमा रमा ब्रह्माणी, तुम ही जग-माता।
+सूर्य-चन्द्रमा ध्यावत, नारद ऋषि गाता॥
+ॐ जय लक्ष्मी माता...
+
+दुर्गा रूप निरंजनी, सुख सम्पत्ति दाता।
+जो कोई तुमको ध्यावत, ऋद्धि-सिद्धि धन पाता॥
+ॐ जय लक्ष्मी माता...
+
+तुम पाताल-निवासिनि, तुम ही शुभदाता।
+कर्म-प्रभाव-प्रकाशिनी, भवनिधि की त्राता॥
+ॐ जय लक्ष्मी माता...
+
+जिस घर में तुम रहतीं, सब सद्गुण आता।
+सब सम्भव हो जाता, मन नहीं घबराता॥
+ॐ जय लक्ष्मी माता...
+
+तुम बिन यज्ञ न होते, वस्त्र न कोई पाता।
+खान-पान का वैभव, सब तुमसे आता॥
+ॐ जय लक्ष्मी माता...
+
+शुभ-गुण मन्दिर सुन्दर, क्षीरोदधि-जाता।
+रत्न चतुर्दश तुम बिन, कोई नहीं पाता॥
+ॐ जय लक्ष्मी माता...
+
+महालक्ष्मी जी की आरती, जो कोई नर गाता।
+उर आनन्द समाता, पाप उतर जाता॥
+ॐ जय लक्ष्मी माता...`}
+];
+
+let player, cur = 0, alt = 0, ready = false, started = false, playing = false;
+const $ = id => document.getElementById(id);
+$('yr').textContent = new Date().getFullYear();
+
+function renderList(){
+  $('list').innerHTML = AARTIS.map((a,i)=>`
+    <div class="item ${i===cur?'active':''} ${i===cur&&playing?'playing':''}" data-i="${i}">
+      <div class="ic">${a.ic}</div>
+      <div><div class="nm">${a.nm}</div><div class="dv">${a.dv}</div></div>
+      <div class="eq"><i></i><i></i><i></i></div>
+    </div>`).join('');
+  document.querySelectorAll('.item').forEach(el=>el.onclick=()=>play(+el.dataset.i));
+}
+function showInfo(){
+  $('nowTitle').textContent = AARTIS[cur].nm;
+  $('lyrics').textContent = AARTIS[cur].ly;
+  $('lyrics').scrollTop = 0;
+  document.title = AARTIS[cur].nm + ' | आरती संग्रह';
+  renderList();
+}
+function play(i){
+  cur = (i + AARTIS.length) % AARTIS.length; alt = 0;
+  showInfo();
+  if(!ready) return;
+  hideStart();
+  player.loadVideoById(AARTIS[cur].ids[0]);
+}
+function next(){
+  if(cur === AARTIS.length-1 && !$('loop').checked){ playing=false; renderList(); return; }
+  play(cur+1);
+}
+function hideStart(){ if(!started){ started=true; $('start').style.display='none'; } }
+
+// YouTube IFrame API
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt', {
+    videoId: AARTIS[0].ids[0],
+    playerVars: {rel:0, modestbranding:1, playsinline:1},
+    events: {
+      onReady: () => { ready = true; },
+      onStateChange: e => {
+        if(e.data === YT.PlayerState.ENDED) next();
+        playing = e.data === YT.PlayerState.PLAYING;
+        if(playing) hideStart();
+        renderList();
+      },
+      onError: () => {
+        // video embed band ho to dusra video, warna agli aarti
+        const a = AARTIS[cur];
+        if(alt < a.ids.length-1){ alt++; player.loadVideoById(a.ids[alt]); }
+        else next();
+      }
+    }
+  });
+};
+
+$('startBtn').onclick = () => play(cur);
+$('next').onclick = next;
+$('prev').onclick = () => play(cur-1);
+$('play').onclick = () => {
+  if(!ready) return;
+  if(!started) return play(cur);
+  playing ? player.pauseVideo() : player.playVideo();
+};
+
+// phool barsana
+setInterval(()=>{
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = ['🌸','🌼','🏵️'][Math.floor(Math.random()*3)];
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.animationDuration = (6 + Math.random()*5) + 's';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(), 12000);
+}, 1400);
+
+showInfo();
+</script>
+</body>
+</html>
